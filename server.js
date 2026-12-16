@@ -2,6 +2,7 @@
 const express = require('express');
 const app = express();
 
+// Use EJS as the template engine
 app.set('view engine', 'ejs');
 
 // GET - Home page
@@ -11,7 +12,7 @@ app.get('/', (req, res) => {
 
 // GET - Criminal Defense page
 app.get('/criminal-defense', (req, res) => {
-    res.send("Criminal Defense");
+    res.render('criminal-defense');
 });
 
 // Print once server is up

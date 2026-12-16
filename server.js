@@ -2,9 +2,11 @@
 const express = require('express');
 const app = express();
 
+app.set('view engine', 'ejs');
+
 // GET - Home page
 app.get('/', (req, res) => {
-    res.send("John Doe Law");
+    res.render('home');
 });
 
 // GET - Criminal Defense page

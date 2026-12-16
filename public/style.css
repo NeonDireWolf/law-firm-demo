@@ -1,0 +1,26 @@
+/* Change the colors in one place */
+:root {
+    --navy: #14233b;
+    --brass: #b08d4c;
+    --ink: #1d232b;
+}
+
+/* Default text for the whole site */
+body {
+    margin: 0;
+    font-family: 'Public Sans', Arial, sans-serif;
+    color: var(--ink);
+}
+
+/* Headings use serif font */
+h1, h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    color: var(--navy);
+}
+
+/* Links */
+a {
+    color: var(--navy);
+    text-decoration: none;
+}

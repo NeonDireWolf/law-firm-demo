@@ -6,6 +6,9 @@ const app = express();
 // Use EJS as the template engine
 app.set('view engine', 'ejs');
 
+// Let the browser load files from public
+app.use(express.static('public'));
+
 // Make the firm info available to all templates as 'firm'
 app.locals.firm = config;
 

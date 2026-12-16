@@ -15,6 +15,21 @@ app.get('/criminal-defense', (req, res) => {
     res.render('criminal-defense');
 });
 
+// GET - General Practice page
+app.get('/general-practice', (req, res) => {
+    res.render('general-practice');
+});
+
+// GET - About page
+app.get('/about', (req, res) => {
+    res.render('about');
+});
+
+// GET - Contact page
+app.get('/contact', (req, res) => {
+    res.render('contact');
+});
+
 // Print once server is up
 app.listen(3000, function(){
     console.log("Server running at http://localhost:3000");

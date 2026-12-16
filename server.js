@@ -1,9 +1,13 @@
 // Load Express and create the app
 const express = require('express');
+const config = require('./config');
 const app = express();
 
 // Use EJS as the template engine
 app.set('view engine', 'ejs');
+
+// Make the firm info available to all templates as 'firm'
+app.locals.firm = config;
 
 // GET - Home page
 app.get('/', (req, res) => {

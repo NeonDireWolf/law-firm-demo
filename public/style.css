@@ -24,3 +24,66 @@ a {
     color: var(--navy);
     text-decoration: none;
 }
+
+/* Header has the name on the left and menu on the right */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 5%;
+}
+
+/* Firms name */
+.brand {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 28px;
+}
+
+/* Menu links */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px
+}
+
+/* Hero: two boxes side by side */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 5%;
+    background: #eef0ef;
+}
+
+/* Left box */
+.hero-text {
+    flex: 3 1 420px;
+    padding: 88px 64px;
+    background: url('/scales.svg') no-repeat right bottom / 300px;
+}
+
+.hero-text h1 {
+    font-size: 60px;
+    margin-top: 0;
+}
+
+/* Right box */
+.hero-contact {
+    flex: 1 1 300px;
+    padding: 56px 44px;
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.phone {
+    font-size: 40px;
+}
+
+/* Brass button */
+.button {
+    display: block;
+    text-align: center;
+    padding: 18px;
+    background: var(--brass);
+    color: #101010;
+}

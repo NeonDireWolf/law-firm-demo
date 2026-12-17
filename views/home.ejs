@@ -8,6 +8,16 @@
 </head>
 <body>
     <%- include('partials/nav') %>
-    <h1><%= firm.firmName %></h1>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Clear answers when you need them</h1>
+            <p>Criminal defense and general practice for people in Northeast Arkansas.</p>
+        </div>
+        <div class="hero-contact">
+            <p>Talk with the office</p>
+            <p class="phone"><%= firm.phone %></p>
+            <a class="button" href="/contact">Request a consultation</a>
+        </div>
+    </section>
 </body>
 </html>

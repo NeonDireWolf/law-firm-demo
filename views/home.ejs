@@ -19,5 +19,14 @@
             <a class="button" href="/contact">Request a consultation</a>
         </div>
     </section>
+    <section class="practice">
+        <!-- Each practice area -->
+         <% firm.practiceAreas.forEach(area => { %>
+            <a class="area" href="<%= area.link %>">
+                <h2><%= area.name %></h2>
+                <p><%= area.summary %></p>
+            </a>
+        <% }) %>
+    </section>
 </body>
 </html>

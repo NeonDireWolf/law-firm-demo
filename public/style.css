@@ -126,3 +126,45 @@ footer {
     font-size: 14px;
     color: #4a525d;
 }
+
+/* Main content on the inner pages */
+main {
+    margin: 0 5%;
+    padding: 40px 0 80px;
+    max-width: 720px;            /* keeps lines readable */
+    line-height: 1.6;
+}
+
+/* Contact form: fields stacked */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 420px;
+}
+input {
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    font: inherit;               /* use the site font, not the default */
+}
+form button {
+    padding: 16px;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    background: var(--brass);
+    color: #101010;
+    cursor: pointer;
+}
+
+/* Admin table */
+table {
+    border-collapse: collapse;   /* merges the cell borders */
+    width: 100%;
+}
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}

@@ -9,6 +9,9 @@ app.set('view engine', 'ejs');
 // Let the browser load files from public
 app.use(express.static('public'));
 
+// Let Express read form data and put it into req.body
+app.use(express.urlencoded({extended: true}));
+
 // Make the firm info available to all templates as 'firm'
 app.locals.firm = config;
 
@@ -35,6 +38,12 @@ app.get('/about', (req, res) => {
 // GET - Contact page
 app.get('/contact', (req, res) => {
     res.render('contact');
+});
+
+// POST - Receive contact form submission
+app.post('/contact', (req, res) => {
+    console.log(req.body);
+    res.send("Thanks, we got your request. We will reach out to you shortly.");
 });
 
 // Print once server is up

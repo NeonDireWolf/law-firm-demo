@@ -2,6 +2,7 @@
 const express = require('express');
 const config = require('./config');
 const app = express();
+const db = require('./db');
 
 // Use EJS as the template engine
 app.set('view engine', 'ejs');
@@ -42,7 +43,10 @@ app.get('/contact', (req, res) => {
 
 // POST - Receive contact form submission
 app.post('/contact', (req, res) => {
-    console.log(req.body);
+    if (!req.body.name || !req.body.phone || !req.body.email) {
+        return res.send("Please fill out the missing fields.")
+    }
+    db.prepare("INSERT INTO requests (name, phone, email) VALUES (?, ?, ?)").run(req.body.name, req.body.phone, req.body.email);
     res.send("Thanks, we got your request. We will reach out to you shortly.");
 });
 

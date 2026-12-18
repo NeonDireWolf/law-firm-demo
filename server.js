@@ -77,7 +77,9 @@ app.post('/contact', (req, res) => {
     res.send("Thanks, we got your request. We will reach out to you shortly.");
 });
 
+
+const PORT = process.env.PORT || 3000;
 // Print once server is up
-app.listen(3000, function(){
-    console.log("Server running at http://localhost:3000");
+app.listen(PORT, function(){
+    console.log(`Server running at http://localhost:${PORT}`);
 });

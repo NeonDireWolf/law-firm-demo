@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 // Load Express and create the app
 const express = require('express');
 const config = require('./config');
@@ -15,6 +17,25 @@ app.use(express.urlencoded({extended: true}));
 
 // Make the firm info available to all templates as 'firm'
 app.locals.firm = config;
+
+// Require a username and password for admin
+function requireLogin(req, res, next) {
+    // Send login in this header
+    const header = req.headers.authorization || '';
+    const encoded = header.split(' ')[1] || '';
+
+    // Unscramble into "username:password" then split on colon
+    const decoded = Buffer.from(encoded, 'base64').toString();
+    const [user, password] = decoded.split(':');
+
+    // Compare to .env
+    if (user === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+        return next(); // continue if correct
+    }
+
+    res.set('WWW-Authenticate', 'Basic');
+    res.status(401).send('Login required');
+}; 
 
 // GET - Home page
 app.get('/', (req, res) => {
@@ -42,7 +63,7 @@ app.get('/contact', (req, res) => {
 });
 
 // GET - Admin page
-app.get('/admin', (req, res) => {
+app.get('/admin', requireLogin, (req, res) => {
     const rows = db.prepare("SELECT * FROM requests ORDER BY created_at DESC").all();
     res.render('admin', {requests: rows});
 });

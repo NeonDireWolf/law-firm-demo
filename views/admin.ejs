@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+
+    <h1>Contact requests</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Received</th>
+        </tr>
+        <% requests.forEach(request => { %>
+            <tr>
+                <td><%= request.name %></td>
+                <td><%= request.phone %></td>
+                <td><%= request.email %></td>
+                <td><%= request.created_at %></td>
+            </tr>
+        <% }) %>
+    </table>
+    
+</body>
+</html>

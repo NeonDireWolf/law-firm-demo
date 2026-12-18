@@ -41,6 +41,12 @@ app.get('/contact', (req, res) => {
     res.render('contact');
 });
 
+// GET - Admin page
+app.get('/admin', (req, res) => {
+    const rows = db.prepare("SELECT * FROM requests ORDER BY created_at DESC").all();
+    res.render('admin', {requests: rows});
+});
+
 // POST - Receive contact form submission
 app.post('/contact', (req, res) => {
     if (!req.body.name || !req.body.phone || !req.body.email) {
